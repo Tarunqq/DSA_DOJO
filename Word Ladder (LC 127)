@@ -1,0 +1,40 @@
+class Solution {
+    static class Pair{
+        String word;
+        int cnt;
+        Pair(String word, int cnt){
+            this.word=word;
+            this.cnt=cnt;
+        }
+    }
+    public int ladderLength(String beginWord, String endWord, List<String> wordList) {
+        Deque<Pair> dq=new ArrayDeque<>();
+        Set<String> st=new HashSet<>();
+
+        for(int i=0;i<wordList.size();i++){
+            st.add(wordList.get(i));
+        }
+        st.remove(beginWord);
+        dq.offer(new Pair(beginWord,1));
+
+        while(!dq.isEmpty()){
+            Pair curr=dq.remove();
+            String str=curr.word;
+
+            if(curr.word.equals(endWord))
+                return curr.cnt;
+
+            for(int i=0;i<str.length();i++){
+                for(char j='a';j<='z';j++){
+                    String updated=str.substring(0,i)+j+str.substring(i+1);
+                    if(st.contains(updated)){
+                        dq.add(new Pair(updated,curr.cnt+1));
+                        st.remove(updated);
+                    }
+                }
+            }
+        }
+
+        return 0;
+    }
+}
