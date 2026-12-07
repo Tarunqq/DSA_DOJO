@@ -1,0 +1,50 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {
+    public static void createGraph(ArrayList<ArrayList<Integer>> adj,int n){
+        for(int i=0;i<n;i++){
+            adj.add(new ArrayList<Integer>());
+        }
+
+        adj.get(0).add(1);
+        adj.get(1).add(2);
+        adj.get(2).add(4);
+        adj.get(3).add(0);
+        adj.get(3).add(2);
+        adj.get(3).add(5);
+    }
+    public static void dfs(ArrayList<ArrayList<Integer>> adj,int i,boolean[] vis){
+        vis[i]=true;
+
+        for(int j=0;j<adj.get(i).size();j++){
+            int curr=adj.get(i).get(j);
+            if(!vis[curr])
+                dfs(adj,curr,vis);
+        }
+    }
+    public static int solve(ArrayList<ArrayList<Integer>> adj, int n){
+        boolean[] vis=new boolean[n];
+        int motherVertex=-1;
+        for(int i=0;i<n;i++){
+            if(!vis[i]){
+                motherVertex=i;
+                dfs(adj,i,vis);
+            }
+        }
+
+        boolean[] vis2=new boolean[n];
+        dfs(adj,motherVertex,vis2);
+        for(int i=0;i<vis2.length;i++){
+            if(!vis[i])
+                return -1;
+        }
+        return motherVertex;
+    }
+    public static void main(String[] args) {
+        int n=6;
+        ArrayList<ArrayList<Integer>> adj=new ArrayList<ArrayList<Integer>>();
+        createGraph(adj,n);
+        System.out.print(solve(adj,n));
+    }
+}
