@@ -1,0 +1,63 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {
+    public static void findOrder(String[] words,int k,ArrayList<ArrayList<Integer>> adj) {
+        for(int i=0;i<k;i++){
+            adj.add(new ArrayList<>());
+        }
+        for(int i=0;i<words.length-1;i++){
+            String st1=words[i];
+            String st2=words[i+1];
+            
+            for(int j=0;j<Math.min(st1.length(),st2.length());j++){
+                if(st1.charAt(j)!=st2.charAt(j)){
+                    adj.get(st1.charAt(j)-'a').add(st2.charAt(j)-'a');
+                    break;
+                }
+                    
+            }
+        }
+    }
+    public static void TopoSort(ArrayList<ArrayList<Integer>> adj,int k){
+        String ans="";
+        int[] inDegree=new int[k];
+        Deque<Integer> dq=new ArrayDeque<>();
+
+        for(int i=0;i<adj.size();i++){
+            for(int j=0;j<adj.get(i).size();j++){
+                int curr=adj.get(i).get(j);
+                inDegree[curr]++;
+            }
+        }
+
+        for(int i=0;i<inDegree.length;i++){
+            if(inDegree[i]==0)
+                dq.offer(i);
+        }
+
+        while(!dq.isEmpty()){
+            int curr=dq.poll();
+            ans+=(char)(curr+'a');
+            for(int i=0;i<adj.get(curr).size();i++){
+                int neigh=adj.get(curr).get(i);
+                inDegree[neigh]--;
+                if(inDegree[neigh]==0)
+                    dq.offer(neigh);
+            }
+        }
+        if(ans.length()!=k){
+            System.out.print("-1");
+            return;
+        }
+        System.out.print(ans);
+        
+    }
+    public static void main(String[] args) {
+        ArrayList<ArrayList<Integer>> adj=new ArrayList<ArrayList<Integer>>();
+        String[] words={"baa", "abcd", "abca", "cab", "cad"};
+        int k=4;
+        findOrder(words,k,adj);
+        TopoSort(adj,k);
+    }
+}
