@@ -1,0 +1,51 @@
+---------------------------------Optimal((using Boyer-Moore Voting Algorithm)------------------------------
+class Solution {
+    public List<Integer> majorityElement(int[] nums) {
+        List<Integer> ls=new ArrayList<>();
+        int candidate1=Integer.MIN_VALUE,candidate2=Integer.MIN_VALUE;
+        int count1=0,count2=0;
+        int n=nums.length;
+        int occ=n/3;
+
+        for(int i=0;i<nums.length;i++){
+            if(candidate1==nums[i]){
+                count1++;
+            }
+            else if(candidate2==nums[i]){
+                count2++;
+            }
+            else if(count1==0 || count2==0){
+                if(count1==0){
+                    candidate1=nums[i];
+                    count1++;
+                }
+                else{
+                    candidate2=nums[i];
+                    count2++;
+                }           
+            }
+            else if(candidate1!=nums[i] && candidate2!=nums[i]){
+                count1--;
+                count2--;
+            }
+        }
+
+        count1=0;
+        count2=0;
+
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]==candidate1)
+                count1++;
+            if(nums[i]==candidate2)
+                count2++;
+        }
+
+        if(count1>occ)
+            ls.add(candidate1);
+
+        if(count2>occ)
+            ls.add(candidate2);
+
+        return ls;
+    }
+}
