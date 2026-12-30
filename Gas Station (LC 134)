@@ -1,0 +1,27 @@
+class Solution {
+    public int canCompleteCircuit(int[] gas, int[] cost) {
+        int totalGas=0, totalCost=0;
+
+        for(int i=0;i<gas.length;i++){
+            totalGas+=gas[i];
+            totalCost+=cost[i];
+        }
+
+        if(totalGas<totalCost)
+            return -1;
+
+        int res_ind=0;
+        int total=0;
+
+        for(int i=0;i<gas.length;i++){
+            total+=(gas[i]-cost[i]);
+
+            if(total<0){
+                res_ind=i+1;
+                total=0;
+            }
+        }
+
+        return res_ind;
+    }
+}
